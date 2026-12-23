@@ -1,0 +1,73 @@
+body { margin: 0; background: #f3f6fb; color: #15233b; font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+#content { padding-top: 1.5rem; padding-bottom: 4rem; }
+#header { background: #10213f; }
+#header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+#header a { color: #fff; text-decoration: none; }
+.brand { font-size: 1.3rem; font-weight: 700; padding: 0.8rem 0; }
+ul, .fixes { list-style: none; padding: 0; }
+.menu { display: flex; gap: 0.25rem; }
+.menu a { display: block; padding: 0.3rem 0.8rem; border-radius: 2rem; }
+.menu a.current { background: #fff; }
+#header .menu a.current { color: #10213f; font-weight: 600; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0.5rem 0; }
+h2 { margin-top: 2.5rem; }
+a { color: #1550b5; }
+.lead { font-size: 1.15rem; max-width: 38rem; }
+.muted, .hint { color: #52617a; font-size: 0.9rem; }
+.domain-name, .records li, #domain { font-family: Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+.card { background: #fff; border: 1px solid #d5ddea; border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+label, .hint, .card span { display: block; }
+input, button { font: inherit; border-radius: 0.5rem; border: 2px solid #52617a; padding: 0.7rem 1rem; }
+#domain { width: 22rem; max-width: 100%; box-sizing: border-box; }
+input[type="submit"], a.button { background: #1550b5; border: 2px solid #1550b5; color: #fff; font-weight: 600; cursor: pointer; border-radius: 0.5rem; }
+a.button { display: inline-block; padding: 0.45rem 1rem; text-decoration: none; }
+input:disabled { opacity: 0.6; }
+a:focus, input:focus, button:focus { outline: 3px solid #e59a00; outline-offset: 2px; }
+.features, .counts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.features li, .counts li { flex: 1 1 12rem; margin: 0; }
+.features strong, .counts strong { display: block; }
+.counts strong { font-size: 1.8rem; }
+.alert, .notice, .banner { border-left: 5px solid #1550b5; background: #e5eefc; padding: 0.75rem 1rem; }
+.alert.error, .error { color: #8c1414; }
+.alert.error { border-color: #a61b1b; background: #fdecec; }
+.notice { border-color: #9a6200; background: #fff4da; }
+.bar { height: 0.5rem; background: #d5ddea; border-radius: 1rem; overflow: hidden; }
+.card .bar span { width: 35%; height: 100%; background: #1550b5; animation: slide 1.4s ease-in-out infinite alternate; }
+@keyframes slide { to { margin-left: 65%; } }
+@media (prefers-reduced-motion: reduce) { .card .bar span { animation: none; width: 100%; } }
+.good { --tone: #12704a; }
+.mid, .warn { --tone: #8a5800; }
+.low, .fail { --tone: #a61b1b; }
+.none, .na, .unknown { --tone: #52617a; }
+.summary { border-top: 6px solid var(--tone); text-align: center; }
+.score { font-size: 4.5rem; font-weight: 800; line-height: 1; margin: 0.5rem 0; color: var(--tone); }
+.card .score span { display: inline; font-size: 1.3rem; color: #52617a; }
+.verdict { font-weight: 700; font-size: 1.2rem; margin: 0; }
+.group-fix { border-top: 4px solid #a61b1b; }
+.group-passed { border-top: 4px solid #12704a; }
+.group-unavailable { border-top: 4px solid #52617a; }
+.fixes { counter-reset: fix; }
+.fixes li:before { counter-increment: fix; content: counter(fix) ". "; font-weight: 700; }
+.checks li { border-left: 6px solid var(--tone); }
+.checks em { float: right; color: var(--tone); font-weight: 700; font-style: normal; }
+.records li { border-bottom: 1px solid #d5ddea; padding: 0.3rem 0; }
+.history-list li { display: flex; align-items: center; gap: 1rem; }
+.card .badge { flex: 0 0 3.5rem; line-height: 3.5rem; text-align: center; border-radius: 50%; background: var(--tone); color: #fff; font-size: 1.2rem; font-weight: 700; }
+.info { flex: 1; min-width: 0; }
+.hidden, button.hidden { display: none; }
+.skip a { position: absolute; left: -999em; }
+.skip a:focus { position: static; }
+@media (max-width: 34rem) {
+  h1 { font-size: 1.7rem; }
+  #domain, input[type="submit"] { width: 100%; box-sizing: border-box; margin-bottom: 0.5rem; }
+  .history-list li { flex-wrap: wrap; }
+  .history-list .button { flex: 1 1 100%; text-align: center; }
+}
+.menu { flex-wrap: wrap; }
+h3 { margin: 0 0 0.25rem; }
+.jump a { display: inline-block; margin-right: 1rem; }
+.card h2 { margin-top: 0; font-size: 1.25rem; }
+.card h2 .points { display: inline-block; font-size: 0.85rem; color: #1550b5; margin-left: 0.5rem; }
+.card, p, h1 { overflow-wrap: anywhere; }
+@media (max-width: 34rem) { .checks em { float: none; display: block; } .menu { padding-top: 0; } }
